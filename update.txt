@@ -1,0 +1,11 @@
+GPUPDATE1
+0.7.7.6
+https://github.com/STUDIOCH/grand-parasol/releases/download/v0.7.3/Grand-Parasol-Setup-2.0.exe
+3853257
+f42cf37ef773fe0778a669827a82d2d99543c6b0bb24add2473290dd962b178a
+6df8ab5f7ffca3cc3603b80325f63bb21f51f55c4641830bea539cd01620e386
+GPUPDATE2
+liste Grand-Parasol-0.7.7.6.liste 170378 2dde7be21783e365ea21a5198ca146af7faab92f07d040b7706f0536a4cb5d80
+platz 8048964608
+einrichten 1
+17a8c398fd7ce48b6db3fc4508b7922a9f994bd15814f8049b4540fb86dafe1d

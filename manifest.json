@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "version": "0.7.7.6",
+  "file": "Grand-Parasol-Setup-2.0.exe",
+  "bytes": 3853257,
+  "sha256": "f42cf37ef773fe0778a669827a82d2d99543c6b0bb24add2473290dd962b178a",
+  "url": "https://github.com/STUDIOCH/grand-parasol/releases/download/v0.7.3/Grand-Parasol-Setup-2.0.exe",
+  "holt_bytes": 6888356317,
+  "platz_bytes": 8048964608,
+  "os_de": "Windows 10 oder 11, 64 Bit",
+  "os_en": "Windows 10 or 11, 64-bit",
+  "signed": false,
+  "status": "freigegeben",
+  "release_date": "2026-12-26"
+}
