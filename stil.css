@@ -1,0 +1,493 @@
+/* Grand Parasol: ein Tag als Film. Oben das Bild, unten die Nacht mit Text, Tageslauf und dem einen Knopf. */
+@font-face{font-family:Titel;src:url(schriften/grandparasol-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zwischen;src:url(schriften/grandparasol-titel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Brief;src:url(schriften/grandparasol-kursiv.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Lauf;src:url(schriften/grandparasol-text.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lauf;src:url(schriften/grandparasol-text-fett.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Hand;src:url(schriften/la-belle-aurore.woff2) format("woff2");font-display:swap}
+
+:root{
+--nacht:#0b1824;--n:11 24 36;--segel:#f8f2e7;--dunst:#c8d2d9;--sonne:#f4b966;--hell:#ffd595;
+--licht:#eef2f4;--tinte:#0c1c28;--kupfer:#a14c0c;--strich:rgb(12 28 40/.2);--warm:#fdedd0;
+--rand:clamp(1.3rem,5.6vw,10rem);--leiste:clamp(4.4rem,9.4vh,6.4rem);--weich:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{font-size:clamp(18px,.55vw + 11.5px,30px);scroll-behavior:smooth;scroll-padding-bottom:calc(var(--leiste) + 1rem);-webkit-text-size-adjust:100%;background:var(--nacht)}
+body{margin:0;background:var(--nacht);color:var(--tinte);font:400 1.06rem/1.62 Lauf,"Segoe UI",sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+p{text-wrap:pretty}
+h1,h2{font-family:Titel,"Segoe UI",sans-serif;font-weight:400;line-height:1.14;text-wrap:balance}
+h2{font-size:clamp(2rem,3.5vw,4.9rem)}
+h3{font:400 1.5rem/1.25 Zwischen,"Segoe UI",sans-serif}
+a{color:inherit}
+b{font-weight:600}
+svg{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--fokus,var(--sonne));outline-offset:4px;border-radius:3px}
+.flotte,.los,.windows,.anleitung,.hilfe,.danach{--fokus:var(--kupfer)}
+.sprung{position:absolute;left:1rem;top:-7rem;z-index:30;background:var(--segel);color:var(--tinte);padding:.8rem 1.2rem}
+.sprung:focus{top:1rem}
+.pfeil{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* das Bild läuft unten in die Nacht aus, dort steht der Text */
+.voll{display:block;position:absolute;inset:0;overflow:hidden;overflow:clip;--h:51%}
+/* das Bild hört 3 px über dem Rand auf und wächst nur nach oben: sonst blitzt bei krummen Bildschirmgrössen (Windows 125 %, viele Handys) unter dem Verlauf eine helle Haarlinie durch */
+.voll img{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 3px);object-fit:cover;transform-origin:50% 100%}
+.voll::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--nacht) calc(var(--h)*.17),rgb(var(--n)/.97) calc(var(--h)*.3),rgb(var(--n)/.87) calc(var(--h)*.43),rgb(var(--n)/.66) calc(var(--h)*.57),rgb(var(--n)/.38) calc(var(--h)*.71),rgb(var(--n)/.14) calc(var(--h)*.86),transparent var(--h))}
+/* beim Hereinfahren taucht das Bild ohne harte Kante auf, --auf läuft von 0 bis 1 (seite.js), --tor ist die Farbe darüber */
+.voll::before{content:"";position:absolute;inset:var(--rauf,0px) 0 0;z-index:1;pointer-events:none;--z:calc((1 - var(--auf,1))*100%);background:linear-gradient(rgb(var(--tor,var(--n))),rgb(var(--tor,var(--n))/.86) calc(var(--z)*.2),rgb(var(--tor,var(--n))/.5) calc(var(--z)*.5),rgb(var(--tor,var(--n))/.14) calc(var(--z)*.8),rgb(var(--tor,var(--n))/0) var(--z))}
+
+/* der Knopf */
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.7em;border:0;border-radius:.24em;background:var(--sonne);color:var(--tinte);font:600 clamp(1.25rem,1.72vw,2.1rem)/1.15 Lauf,"Segoe UI",sans-serif;text-decoration:none;padding:1.02em 1.6em 1.02em 1.75em;cursor:pointer;transition:background-color .25s}
+.knopf .pfeil{transition:transform .35s var(--weich)}
+.knopf:hover{background:var(--hell)}
+.knopf:hover .pfeil{transform:translateY(.14em)}
+.knopf:active{background:var(--segel)}
+
+/* Titelbild */
+.held{position:relative;height:100vh;height:100svh;min-height:27rem;overflow:hidden;overflow:clip;color:var(--segel);background:var(--nacht)}
+.held .voll{inset:-7% 0 6%;--h:44%}
+.held::before{content:"";position:absolute;inset:0 0 auto;height:9rem;z-index:1;background:radial-gradient(15rem 100% at 100% 0,rgb(var(--n)/.75),transparent),linear-gradient(rgb(var(--n)/.5),transparent)}
+.held .voll img{animation:ankommen 14s var(--weich) both;transform-origin:42% 100%}
+@keyframes ankommen{from{transform:scale(1.08)}to{transform:none}}
+.sprache{position:absolute;z-index:3;right:var(--rand);top:1.5rem;padding:.5rem 0;font-size:1rem;text-decoration:none;text-underline-offset:.35em;text-shadow:0 0 .8rem rgb(var(--n)/.8)}
+.sprache:hover{text-decoration:underline}
+.held-text{position:absolute;z-index:2;inset:auto var(--rand) clamp(1.7rem,5.6vh,4.4rem);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem clamp(2rem,5vw,6rem)}
+/* der Platz für die Leiste zählt im Titelbild nicht, dort ist noch keine */
+.held-text a,.held-text button{scroll-margin-bottom:calc(-1*var(--leiste) - 1rem)}
+.held-name{flex:0 1 min(57vw,98vh)}
+h1{line-height:0}
+.wort{display:block;width:100%;height:auto;fill:var(--segel);overflow:visible}
+.wort .sonne{fill:url(#gl);animation:aufgehen 4.6s var(--weich) .5s both}
+.wort .lettern{animation:erscheinen 2s ease-out .1s both}
+@keyframes aufgehen{from{transform:translateY(780px)}to{transform:none}}
+@keyframes erscheinen{from{opacity:0}to{opacity:1}}
+.held-satz{font-size:clamp(1.15rem,1.55vw,1.95rem);line-height:1.4;margin-top:1.15em;text-wrap:balance}
+.laden{flex:none;text-align:center}
+.laden>.knopf{display:flex}
+.fakten,.vorschau{font-size:1rem;line-height:1.4;margin-top:.95em;color:var(--dunst)}
+.vorschau{margin-top:.3em}
+.weg{margin-top:.55rem;font-size:1.06rem;line-height:1.4}
+.weg a,.leiste-weg{font-weight:600;color:var(--segel);text-decoration:underline 2px var(--sonne);text-underline-offset:.32em}
+.weg a{display:inline-block;padding:.3rem 0 .45rem}
+.weg a:hover,.leiste-weg:hover{text-decoration-thickness:.22em}
+.handy{text-align:left;max-width:25rem}
+.handy strong{display:block;font:400 1.45rem/1.25 Zwischen,"Segoe UI",sans-serif;margin-bottom:.3rem}
+.handy p{line-height:1.5}
+.handy .knopf{width:100%;margin-top:1.05rem}
+
+/* leiser Wink, dass es unten weitergeht */
+.runter{display:none}
+@media (min-aspect-ratio:5/6) and (min-height:37rem){.runter{display:block;position:absolute;z-index:2;left:50%;bottom:clamp(.5rem,1.5vh,1.3rem);width:1.7rem;height:1.7rem;margin-left:-.85rem;stroke-width:1.5;color:var(--dunst);animation:erscheinen 2s ease-out 4s both,nicken 3.6s ease-in-out 6s infinite}}
+@keyframes nicken{0%,55%,100%{transform:none}28%{transform:translateY(.3rem)}}
+
+/* nach dem Klick: oben rechts, dort wo der Browser den Download zeigt */
+.danach{position:fixed;z-index:20;top:1rem;right:1rem;width:min(25rem,calc(100vw - 2rem));padding:1.5rem 1.6rem 1.4rem;background:var(--segel);color:var(--tinte);border-radius:.3rem;box-shadow:0 1.2rem 3.5rem rgb(4 10 16/.45);animation:kommt .6s var(--weich)}
+@keyframes kommt{from{opacity:0;transform:translateY(-.8rem)}to{opacity:1;transform:none}}
+.danach>.pfeil{position:absolute;right:1.4rem;top:1.4rem;width:2.4rem;height:2.4rem;color:var(--kupfer);stroke-width:1.8}
+.danach p{padding-right:3.2rem}
+.danach p+p{margin-top:.5rem}
+.danach button{font:600 1rem/1 Lauf,sans-serif;margin-top:1rem;padding:.75em 1.2em;border:1px solid var(--tinte);border-radius:.24em;background:none;color:inherit;cursor:pointer}
+.danach button:hover{background:var(--tinte);color:var(--segel)}
+
+/* der Brief: eine Karte aus geripptem Papier, sie liegt im Dunkeln */
+.brief{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(3.4rem,10vh,8rem) var(--rand) calc(clamp(3.4rem,10vh,8rem) + var(--leiste)*.8)}
+.karte{position:relative;width:min(100%,42rem);padding:clamp(3rem,4.6vw,6rem) clamp(1.5rem,5vw,6rem) clamp(3rem,4.4vw,5.6rem);text-align:center;background:#faf6ea url(bilder/papier.webp) 0 0/240px;box-shadow:0 1px 2px rgb(2 8 14/.6),0 2.2rem 4.6rem rgb(2 8 14/.6)}
+.karte::before{content:"";position:absolute;inset:clamp(.75rem,1.25vw,1.6rem);background:rgb(255 253 246/.38);box-shadow:inset 1px 1px 2px rgb(94 74 34/.34),inset -1px -1px 1px #fff,1px 1px 0 rgb(255 255 255/.75),-1px -1px 0 rgb(94 74 34/.06)}
+.karte>*{position:relative}
+.vignette{display:block;width:clamp(10rem,14vw,17rem);height:auto;margin:0 auto clamp(1.3rem,2.2vw,2.8rem)}
+.brief h2{font-size:clamp(2rem,3.15vw,4.4rem)}
+.brief p{font:italic 400 clamp(1.25rem,1.6vw,2.2rem)/1.6 Brief,"Segoe UI",sans-serif;max-width:25em;margin:.9em auto 0;text-wrap:balance}
+.brief .gruss{font:400 clamp(2.6rem,3.5vw,4.8rem)/1 Hand,Brief,"Segoe UI",sans-serif;margin-top:.72em;word-spacing:-.12em}
+.kino .karte{opacity:0;transform:translateY(2.6rem);transition:opacity 1.3s ease-out,transform 1.7s var(--weich)}
+.kino .brief.da .karte{opacity:1;transform:none}
+
+/* der Film */
+.film{position:relative}
+.szene{position:relative;height:100vh;height:100svh;min-height:27rem;overflow:hidden;overflow:clip;color:var(--segel);background:var(--nacht)}
+.szene .voll{inset:-5% 0 calc(var(--leiste) - 1px);--rauf:5vh}
+.szene-text{position:absolute;z-index:2;inset:auto var(--rand) calc(var(--leiste) + clamp(1.2rem,4.4vh,4rem));display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(1.3rem,2.4vw,4rem);align-items:baseline}
+.szene h2{font-size:clamp(1.85rem,3vw,4.5rem)}
+.szene p{font-size:clamp(1.1rem,1.42vw,2rem);line-height:1.5;margin-top:.5em;max-width:35em;text-wrap:balance}
+.szene-text>:not(.zeit){grid-column:2}
+.szene-text>:first-child:not(.zeit),.szene-text>:first-child:not(.zeit)~*{grid-column:1/-1}
+.zeit{font:400 clamp(1.85rem,3vw,4.5rem)/1.14 Titel,"Segoe UI",sans-serif;color:var(--sonne);font-variant-numeric:tabular-nums}
+.auftakt h2,.bord .szene h2{font-size:clamp(2.3rem,5vw,7.6rem)}
+
+.kino .film{height:calc(100vh + var(--bilder)*88vh);height:calc(100svh + var(--bilder)*88svh)}
+.kino .leinwand{position:sticky;top:0;height:100vh;height:100svh;min-height:27rem;overflow:hidden;overflow:clip}
+.kino .film .szene{position:absolute;inset:0;height:auto;display:none;opacity:0;z-index:1;transition:opacity 0s linear 1.5s}
+.kino .film .nah{display:block}
+.kino .film .da{opacity:1;z-index:2;transition:opacity 1.5s cubic-bezier(.45,.05,.3,1)}
+.kino .film .voll img{transform:scale(1.07);transition:transform 0s 1.5s}
+.kino .film .da .voll img{transform:none;transition:transform 9s cubic-bezier(.12,.5,.2,1)}
+.kino .film .szene-text{opacity:0;transition:opacity .4s}
+.kino .film .da .szene-text{opacity:1;transition:opacity 1.1s .55s}
+
+/* die Leiste unten: Name, Tageslauf und der eine Knopf */
+.leiste{position:fixed;inset:auto 0 0;z-index:10;height:var(--leiste);display:flex;align-items:stretch;justify-content:space-between;background:var(--nacht);color:var(--segel);transform:translateY(102%);visibility:hidden;transition:transform .55s var(--weich),visibility 0s .55s}
+.leiste.da{transform:none;visibility:visible;transition:transform .55s var(--weich)}
+.leiste-name{flex:none;display:flex;align-items:center;margin-left:calc(var(--rand) - .7rem);padding:0 .7rem}
+.leiste-name img{display:block;width:clamp(11rem,16.5vw,24rem);height:auto}
+.leiste .knopf{flex:none;border-radius:0;font-size:clamp(1.1rem,1.35vw,1.7rem);padding:0 clamp(1.6rem,2.6vw,3.4rem)}
+.leiste .knopf:focus-visible{outline-offset:-6px;outline-color:var(--tinte)}
+.leiste-name:focus-visible{outline-offset:-5px}
+.leiste-mitte{flex:1;min-width:0;display:grid}
+.leiste-mitte>*{grid-area:1/1}
+.leiste-weg{justify-self:end;align-self:center;margin:0 clamp(1.5rem,3.2vw,4.6rem);font-size:1.06rem;line-height:1.3;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.leiste-weg.da{opacity:1;visibility:inherit;transition:opacity .5s .2s}
+.tageslauf{position:relative;margin:0 clamp(2.6rem,5.2vw,8rem);--linie:50%;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.tageslauf.da{opacity:1;visibility:visible;transition:opacity .6s .2s}
+.tageslauf::before,.tageslauf::after{content:"";position:absolute;left:0;right:0;top:var(--linie);height:1px;background:rgb(248 242 231/.36)}
+.tageslauf::after{height:2px;margin-top:-.5px;background:var(--sonne);transform:scaleX(var(--p,0));transform-origin:left}
+.tageslauf ol{list-style:none}
+.tageslauf li{position:absolute;top:0;bottom:0;left:calc(var(--t,0)*100%);transform:translateX(-50%)}
+.tageslauf a{display:flex;align-items:flex-end;height:100%;padding:0 .55rem .62rem;font-size:.9rem;line-height:1;color:var(--dunst);text-decoration:none;font-variant-numeric:tabular-nums;transition:color .3s}
+.tageslauf a:hover,.tageslauf a[aria-current]{color:var(--segel)}
+.tageslauf a[aria-current]{font-weight:600}
+.tageslauf a:focus-visible{outline-offset:-3px}
+.lauf-sonne{position:absolute;left:-2rem;right:-2rem;top:0;bottom:calc(100% - var(--linie));overflow:hidden;overflow:clip;pointer-events:none}
+.lauf-sonne svg{position:absolute;bottom:0;left:calc(2rem + var(--p,0)*(100% - 4rem));width:1.6rem;margin-left:-.8rem;fill:url(#gl);transform:translateY(var(--hoehe,50%))}
+
+/* an Bord */
+.bord{position:relative;color:var(--segel)}
+.band{list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2.2rem,3.6vw,5rem) clamp(1rem,1.7vw,2.6rem);padding:clamp(1rem,4vh,3rem) var(--rand) 0}
+.band li{grid-column:span 5}
+.band li:nth-child(4n+2),.band li:nth-child(4n+5){grid-column:span 7}
+.band li:first-child,.band li:nth-child(2n):last-child{grid-column:1/-1}
+.band a{display:block;height:min(31vw,74vh);overflow:hidden;overflow:clip;cursor:zoom-in;border-radius:2px}
+.band li:first-child a,.band li:nth-child(2n):last-child a{height:min(43vw,80vh)}
+.band img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s var(--weich)}
+.band a:hover img{transform:scale(1.025)}
+.band p{margin-top:.75rem;font-size:1.06rem;line-height:1.45}
+.echt{padding:clamp(3rem,8vh,5.5rem) var(--rand) 0;color:var(--dunst)}
+
+/* Morgendämmerung, danach bei Tageslicht alles, was man in Ruhe lesen will */
+/* die Flotte: ein Massstab für alle, jede Reihe liegt an einer Wasserlinie. Aus bilder/ausschnitt.css kommen je Schiff in Metern: --l Bildlänge, --o über und --u unter Wasser, --a Überhang am Heck, dazu --rang nach der Länge */
+.flotte{background:linear-gradient(#0b1824 0rem,#0b1925 0.45rem,#0d1c29 0.89rem,#0f1f2e 1.34rem,#122434 1.79rem,#152939 2.23rem,#182e3f 2.68rem,#1d3446 3.13rem,#223a4e 3.57rem,#284257 4.02rem,#2f4a60 4.47rem,#375369 4.91rem,#415d73 5.36rem,#4c687d 5.81rem,#597388 6.25rem,#668092 6.70rem,#748c9c 7.15rem,#8298a5 7.59rem,#91a3ac 8.04rem,#a4adb0 8.49rem,#b7b7b2 8.93rem,#c8c0b5 9.38rem,#d4c9bb 9.83rem,#ded2c3 10.27rem,#e7dbca 10.72rem,#eee2d1 11.17rem,#f1e6d6 11.61rem,#f2eade 12.06rem,#f1eee8 12.51rem,#eff1f1 12.95rem,#eef2f4 13.40rem);padding:12.6rem var(--rand) 0}
+.flotte:has(+.windows){padding-bottom:clamp(3rem,7vh,5.5rem)}
+.kopf{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(2rem,6vw,9rem);align-items:end}
+.kopf h2,.los h2{font-size:clamp(2.2rem,4.2vw,6.4rem)}
+.kopf p{padding-bottom:.35em}
+.reihen,.weitere{container-type:inline-size}
+.reihen{margin-top:clamp(1.4rem,4.4vh,3.4rem)}
+.reihe{--m:calc(100cqw/331);list-style:none;position:relative;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);justify-content:space-between}
+.reihe+.reihe{margin-top:clamp(2rem,3.1vw,4.2rem)}
+.reihe::before{content:"";position:absolute;grid-row:2/3;inset:0 calc(-1*var(--rand));border-top:2px solid var(--kupfer);background:linear-gradient(#d5dfe5,var(--licht))}
+.schiff{position:relative;display:grid;grid-template-rows:subgrid;grid-row:1/5;align-content:start}
+.schiff::before{content:"";grid-area:2/1;min-height:calc(var(--u)*var(--m) + .5rem)}
+.riss{grid-area:1/1;align-self:end;position:relative;width:calc(var(--l)*var(--m));aspect-ratio:var(--l)/var(--h);margin:0 0 calc(-1*var(--u)*var(--m)) calc(-1*var(--a)*var(--m))}
+.riss img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.linie{visibility:hidden}
+.name{grid-area:3/1;white-space:nowrap;font:400 1.35rem/1.25 Zwischen,"Segoe UI",sans-serif}
+.daten{grid-area:4/1;line-height:1.4;white-space:nowrap}
+.daten i{font-style:normal}
+/* die Masten der Dreimastyacht dürfen in den freien Platz unter der Titanic ragen */
+.r-black_pearl .riss{margin-top:calc(-26*var(--m))}
+/* das kleinste Boot liegt ganz rechts, sein Name schliesst rechts ab */
+.r-runabout{grid-template-columns:calc((var(--l) - var(--a))*var(--m));justify-items:end;text-align:right}
+.r-runabout .riss{justify-self:start}
+.r-runabout .daten span{display:block}.r-runabout .daten i{display:none}
+.weitere{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(2rem,6vw,9rem);align-items:end;margin-top:clamp(2.2rem,5vh,4rem)}
+.weitere>p:first-child{font:400 clamp(1.3rem,1.55vw,2.1rem)/1.4 Zwischen,"Segoe UI",sans-serif;max-width:33em;text-wrap:balance}
+.balken{width:calc(50*100cqw/331);display:flex;justify-content:space-between;font-size:1rem;line-height:1.3;padding-bottom:.8rem;background:linear-gradient(90deg,var(--tinte) 50%,var(--licht) 50%) 0 100%/100% .45rem no-repeat;position:relative;white-space:nowrap}
+.balken::after{content:"";position:absolute;inset:auto 0 0;height:.45rem;border:1.5px solid var(--tinte)}
+.balken span{width:0;display:flex;justify-content:center}.balken span:first-child{justify-content:flex-start}.balken span:last-child{justify-content:flex-end}
+
+/* die drei Schritte */
+.los{background:var(--licht);padding:clamp(4.6rem,12vh,8.5rem) var(--rand) clamp(3.6rem,10vh,7rem);scroll-margin-top:-2rem}
+.schritte{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1.8rem,3.2vw,5rem);margin-top:clamp(2rem,6vh,4rem)}
+.schritte li{counter-increment:s;display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start}
+.schritte h3{text-wrap:balance;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.62em;align-items:end;font-size:clamp(1.5rem,1.95vw,2.7rem);line-height:1.2;padding-bottom:.75em}
+.schritte h3::before{content:counter(s);font:400 clamp(4.6rem,7vw,9.6rem)/.76 Titel,"Segoe UI",sans-serif;color:var(--kupfer)}
+.tun{padding-top:1.3rem}
+.tun p+p{margin-top:.75em}
+.tun a{white-space:nowrap}
+.knopfbild{display:block}
+.knopfbild img,.fenster{width:100%;height:auto;display:block;border-radius:3px}
+.knopfbild img{transition:filter .25s}
+.knopfbild[href]:hover img{filter:brightness(1.12)}
+.fenster{container-type:inline-size;aspect-ratio:620/445;display:grid;place-items:center;overflow:hidden;background:var(--nacht)}
+.fenster>div{width:84cqw;border-radius:1.2cqw;overflow:hidden;overflow:clip;background:#fff;box-shadow:0 2cqw 6cqw rgb(0 0 0/.45);position:relative}
+.fenster>div::before{content:attr(data-name);display:block;height:5.4cqw;padding-left:2.4cqw;font:400 2.5cqw/5.4cqw "Segoe UI",sans-serif;color:#28333b}
+.fenster>div::after{content:"\2013\2002\2002\25a1\2002\2002\2715";position:absolute;right:2.4cqw;top:0;font:400 2.5cqw/5.4cqw "Segoe UI Symbol","Segoe UI",sans-serif;color:#28333b}
+.fenster>div>img{display:block;width:100%;height:auto}
+.schritt-2>div{background:#fbf8ee;padding-bottom:5%}
+.schritt-2>div::before{background:#fff}
+.schritt-2>div>img{aspect-ratio:1049/690;object-fit:cover;object-position:0 0}
+.schritt-3{grid-template-columns:23% 71%;justify-content:center}
+.schritt-3>div{width:68cqw}
+.fenster i{font-style:normal;text-align:center}
+.fenster i img{width:14cqw;height:auto;display:block;margin:0 auto 1.4cqw}
+.fenster i::after{content:attr(data-name);font:400 2.7cqw/1.2 "Segoe UI",sans-serif;color:#fff}
+.pause{border-top:1px solid var(--strich);padding-top:1.5rem;margin-top:clamp(2rem,6vh,3.6rem)}
+.los p a,.windows p a,.fragen p a,.danach p a,.verweis{font-weight:600;text-decoration-thickness:2px;text-decoration-color:var(--kupfer);text-underline-offset:.24em}
+.los p a:hover,.windows p a:hover,.fragen p a:hover,.danach p a:hover,.verweis:hover{text-decoration-thickness:.2em}
+
+/* 1 px Überlappung, damit zwischen zwei hellen Flächen nie der dunkle Grund durchscheint */
+.los,.windows,.anleitung,.hilfe,.schluss{margin-top:-1px}
+.anleitung,.hilfe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(2rem,6vw,9rem);padding:clamp(3.6rem,10vh,7rem) var(--rand);background:var(--licht)}
+.windows h2,.anleitung h2,.hilfe h2{font-size:clamp(1.9rem,2.9vw,4rem)}
+
+/* Browser und Windows fragen nach: zuerst die Warnung, dann die zwei Fälle mit einer Skizze */
+.windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,5vw,7rem);padding:clamp(3.6rem,10vh,7rem) var(--rand);background:var(--warm)}
+.ansage p{margin-top:1em;max-width:34rem}
+.vorsicht{align-self:center;border:3px solid var(--kupfer);border-radius:.35rem;background:#fffaf0;padding:1.25rem 1.5rem 1.35rem;font-weight:600}
+.fall{display:grid;grid-template-rows:subgrid;grid-row:span 4;margin-top:clamp(2.6rem,7vh,4.6rem)}
+.windows h3{scroll-margin-top:3rem}
+.windows h3:target{text-decoration:underline;text-decoration-color:var(--kupfer);text-decoration-thickness:3px;text-underline-offset:.28em}
+.fall-text p{margin-top:.8em;max-width:36rem}
+.skizze{margin-top:1.1rem;font-size:1rem;line-height:1.35;border-radius:.35rem;background:rgb(12 28 40/.07);padding:clamp(1rem,1.7vw,2.2rem)}
+.sk-name{font-size:.95rem;line-height:1.4;margin-top:.6rem}
+.n1,.n2{position:relative}
+.n1::after,.n2::after{position:absolute;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--kupfer);color:#fff;font:600 1.05rem/1 Lauf,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 0 0 3px #fff}
+.n1::after{content:"1"}.n2::after{content:"2"}
+.sk-browser{display:grid;align-content:center}
+.sk-kopf{display:flex;align-items:center;gap:.9rem;height:2.7rem;border-radius:.3rem;background:#fff;padding:0 1rem}
+.sk-kopf i{flex:1;height:1.15rem;border-radius:1rem;background:rgb(12 28 40/.12)}
+.sk-kopf b{width:1.5rem;height:1.5rem;background:linear-gradient(var(--tinte),var(--tinte)) 50% .1rem/2px .85rem no-repeat,linear-gradient(var(--tinte),var(--tinte)) 50% 100%/1.2rem 2px no-repeat;position:relative}
+.sk-kopf b::after{content:"";position:absolute;left:50%;top:.38rem;width:.5rem;height:.5rem;margin-left:-.25rem;border:solid var(--tinte);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sk-feld{justify-self:end;width:min(100%,27rem);margin-top:.7rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.9rem 1.1rem;padding:1.1rem;border-radius:.3rem;background:#fff;box-shadow:0 .5rem 1.6rem rgb(12 28 40/.16)}
+.sk-feld>p:first-child{overflow-wrap:anywhere}
+.sk-punkte{align-self:start;width:2.5rem;height:2.1rem;display:grid;place-items:center;border-radius:.25rem;background:rgb(12 28 40/.12);font-weight:600;line-height:.6;padding-bottom:.4rem}
+.sk-punkte::after{right:-.7rem;top:-1.05rem}
+.sk-wahl{grid-column:1/-1;justify-self:end;width:13rem;border-radius:.25rem;box-shadow:0 0 0 1.5px var(--strich);padding:.85rem 1rem;display:grid;gap:.6rem}
+.sk-wahl i,.sk-blau i{display:block;height:.5rem;border-radius:.25rem;background:rgb(12 28 40/.16);width:64%}
+.sk-wahl span{font-weight:600}
+.sk-wahl span::after{left:-2.7rem;top:-.2rem}
+.sk-blau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,1.2vw,1.6rem)}
+.sk-blau>div{background:#1b5c9e;color:#fff;border-radius:.2rem;padding:1.15rem 1.1rem 1.1rem;min-height:15rem;display:flex;flex-direction:column;gap:.55rem;align-items:flex-start}
+.sk-blau i{background:rgb(255 255 255/.4);width:92%}.sk-blau i+i{width:64%}
+.sk-gross{font:400 1.2rem/1.25 "Segoe UI",sans-serif;margin-bottom:.3rem}
+.sk-link{text-decoration:underline;text-underline-offset:.2em;font:400 .95rem/1.3 "Segoe UI",sans-serif;white-space:nowrap;margin-top:.7rem;padding-right:2.2rem}
+.sk-link::after{right:0;top:-.3rem}
+.sk-knoepfe{margin-top:auto;align-self:stretch;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-end}
+.sk-knoepfe span{border:1.5px solid #fff;padding:.4rem .7rem;text-align:center;font:400 1rem/1.3 "Segoe UI",sans-serif}
+.sk-knoepfe .n2{background:#fff;color:var(--tinte)}
+.sk-knoepfe .n2::after{left:-.95rem;top:-1.1rem}
+
+.heft{display:grid;grid-template-columns:clamp(8rem,14vw,19rem) minmax(0,1fr);column-gap:clamp(1.6rem,3vw,4.4rem);align-items:center}
+.heft p{max-width:26rem}
+.heft p+p{margin-top:1.1em}
+.blatt img{width:100%;height:auto;display:block;box-shadow:0 .1rem .3rem rgb(12 28 40/.2),0 1rem 2.6rem rgb(12 28 40/.16);transition:transform .5s var(--weich)}
+.blatt:hover img{transform:translateY(-.3rem)}
+.hilfe{border-top:1px solid var(--strich)}
+.fragen details{border-bottom:1px solid var(--strich)}
+.fragen summary{font-weight:600;font-size:1.15rem;line-height:1.4;padding:1.05rem 3rem 1.05rem 0;cursor:pointer;list-style:none;position:relative}
+.fragen{margin-top:-.75rem}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"";position:absolute;right:.7rem;top:50%;width:.62rem;height:.62rem;border:solid var(--kupfer);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .3s var(--weich)}
+.fragen details[open] summary::after{transform:translateY(-25%) rotate(225deg)}
+.fragen summary:hover{color:var(--kupfer)}
+.fragen details p{padding:0 3rem 1.4rem 0;max-width:38rem}
+.summe{margin-top:1.8rem;font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+
+/* beim Hinunterrollen füllen sich die Zeichnungen vom Heck zum Bug mit Farbe; kann es der Browser nicht, stehen die Schiffe gleich farbig da */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.linie{visibility:visible;animation:linie linear both;animation-timeline:view();animation-range:cover 18% cover 46%}
+.farbe{animation:farbe linear both;animation-timeline:view();animation-range:cover 18% cover 46%}
+@keyframes farbe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes linie{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+}}
+
+/* das letzte Bild */
+.schluss{--tor:238 242 244;background:linear-gradient(var(--licht) 40%,var(--nacht) 40%)}
+.schluss .ende{font:400 clamp(2.6rem,5.6vw,8.4rem)/1.1 Titel,"Segoe UI",sans-serif;margin:0}
+.schluss .teilen{justify-self:start;margin-top:1.4rem}
+.schluss .privat{color:var(--dunst);margin-top:.7em}
+.schluss .teilen:not([hidden])+.privat{margin-top:1.3rem}
+
+/* Bilder gross */
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;background:#060e16;color:var(--segel)}
+dialog[open]{overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain;display:block}
+.gross-zeile{display:flex;align-items:center;gap:.7rem;padding:.9rem var(--rand)}
+.gross-zeile p{flex:1;font-size:1.15rem;line-height:1.4;padding-right:1rem}
+dialog button{display:grid;place-items:center;min-width:3.4rem;height:3.4rem;padding:0 1.3rem;border:0;border-radius:.24em;background:rgb(248 242 231/.13);color:var(--segel);font:600 1.06rem/1 Lauf,"Segoe UI",sans-serif;cursor:pointer;transition:background-color .2s}
+dialog button:hover{background:rgb(248 242 231/.26)}
+#gross-zu{background:var(--sonne);color:var(--tinte)}
+#gross-zu:hover{background:var(--hell)}
+
+/* auf Tablets und quer gehaltenen Handys steht der Knopf neben dem Gruss, sonst rückt der Gruss in den hellen Himmel */
+@media (min-aspect-ratio:501/600){
+.fern .schluss .szene-text{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.fern .schluss .ende{grid-column:1}
+.fern .schluss .teilen{grid-area:1/2;margin:0}
+}
+
+/* schmalere Fenster am PC */
+@media (max-width:84rem){
+.sk-blau{grid-template-columns:minmax(0,1fr);gap:.6rem}
+.sk-blau>div{min-height:0;padding:1rem}
+.sk-gross{font-size:1.12rem;margin:0}
+.sk-link{margin-top:.15rem}
+.sk-knoepfe{margin-top:.6rem}
+}
+@media (max-width:62rem){
+.leiste-name{display:none}
+.schritte{grid-template-columns:minmax(0,1fr);row-gap:2.6rem}
+.schritte li{grid-template:auto 1fr/minmax(0,1fr) minmax(0,1fr);grid-row:auto;column-gap:clamp(1.6rem,4vw,3rem)}
+.schritte h3{grid-area:1/1}.tun{grid-area:2/1;padding-top:0}.schritte li>:nth-child(2){grid-area:1/2/3/3}
+.tageslauf{margin-left:calc(var(--rand) + 1.6rem)}
+}
+@media (max-width:52rem) and (min-aspect-ratio:5/6){
+.held-text{flex-direction:column;align-items:flex-start;gap:1.1rem}
+.held-name{flex:none;width:min(100%,78vw)}
+.laden{text-align:left}
+.held .voll{--h:74%}
+.tageslauf li:nth-child(even):not(:last-child) a{font-size:0}
+}
+@media (max-width:52rem){
+.anleitung,.hilfe{grid-template-columns:minmax(0,1fr);row-gap:2.2rem}
+.windows{display:block}
+.vorsicht{margin-top:1.6rem}
+.fall{display:block;margin-top:2.8rem}
+.kopf{grid-template-columns:minmax(0,1fr);row-gap:.9rem}
+}
+@media (max-height:33rem) and (min-aspect-ratio:5/6){
+.held,.szene,.kino .leinwand{min-height:0}
+.held-satz{margin-top:.7em}
+.knopf{padding-top:.8em;padding-bottom:.8em}
+.fern .held-text{flex-direction:column;align-items:stretch;gap:.9rem;bottom:1.2rem}
+.fern .held-name{flex:none;width:auto}
+.fern .wort{width:min(56%,24rem)}
+.fern .held-satz{margin-top:.5em}
+.fern .laden{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2rem;align-items:center}
+.fern .handy{display:contents}
+.handy strong{grid-area:1/1;font-size:1.25rem}.handy p{grid-area:2/1/4/2}.handy .knopf{grid-area:1/2/3/3;width:auto;margin:0;padding:.85em 1.1em}
+.fern .laden .weg{grid-area:3/2;justify-self:center;margin:.3rem 0 0}
+.fern .held .voll{--h:84%}
+.szene h2,.zeit{font-size:1.6rem}.szene p{font-size:1rem}
+.film .szene .voll,.fern .schluss .voll{--h:76%}
+}
+
+@media (max-height:21rem){.fern .held-satz{display:none}}
+
+/* die Flotte in schmaleren Fenstern: Namen auf drei Zeilen, dann zwei Spalten nach der Länge geordnet */
+@media (max-width:80rem){
+.daten span{display:block}.daten i{display:none}
+.sk-link{white-space:normal}
+}
+@media (max-aspect-ratio:5/6),(max-width:56rem){
+.reihen{display:grid;isolation:isolate;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.4rem}
+.reihe{display:contents;--m:calc(100cqw/277)}
+.reihe::before{content:none}
+.schiff{order:var(--rang);grid-row:span 4;grid-template-columns:minmax(0,1fr);width:auto;min-width:0;justify-items:start;text-align:left}
+.r-titanic{grid-column:1/-1}
+.schiff::before{justify-self:stretch;margin-inline:calc(-1*var(--rand));border-top:1.5px solid var(--kupfer);background:linear-gradient(#d5dfe5,var(--licht));z-index:-1;min-height:calc(var(--u)*var(--m) + .45rem)}
+.schiff .riss{margin-top:1.2rem}
+.name{font-size:clamp(1rem,4.9vw,1.6rem)}
+.daten{font-size:clamp(.95rem,4.55vw,1.4rem);line-height:1.3}
+.daten span{display:block}.daten i{display:none}
+.r-titanic .daten span,.r-titanic .daten i{display:inline}
+.weitere{display:flex;flex-direction:column-reverse;align-items:flex-start;row-gap:1.4rem;margin-top:1.5rem}
+.weitere>p:first-child{font-size:1.16rem}
+.balken{width:calc(50*100cqw/277)}.balken span:nth-child(2){display:none}
+}
+
+/* Handy und Tablet im Hochformat */
+@media (max-aspect-ratio:5/6){
+:root{--leiste:4.1rem}
+.held{display:grid;grid-template-rows:minmax(0,1fr) auto;height:auto;min-height:100vh;min-height:100svh}
+.held .voll{position:relative;inset:auto;min-height:min(17rem,36vh);height:calc(100% + 4.6rem);max-height:130vw;margin-bottom:-4.6rem;--h:40%}
+.held .voll img{object-position:50% 40%}
+.held::before{height:6rem}
+.sprache{top:.7rem}
+.runter{display:none}
+.held-text{position:relative;inset:auto;flex-direction:column;align-items:stretch;gap:1.35rem;padding:0 var(--rand) 1.5rem}
+.held-name{flex:none}
+.held-satz{margin-top:.85em;line-height:1.38}
+.laden{text-align:left}
+.handy{max-width:none}
+.handy .knopf{padding:1.05em 1em}
+.brief{min-height:0;padding:3.4rem 1rem 3.8rem}
+.karte{padding:3.2rem 1.7rem 3.1rem}
+.brief h2{font-size:clamp(1.9rem,8.4vw,3.4rem)}
+.brief p{font-size:clamp(1.2rem,5.1vw,2rem);line-height:1.55}
+.brief .gruss{font-size:clamp(2.5rem,11vw,4rem)}
+.weg{margin-top:.35rem;text-align:center}
+.kino .film{height:calc(100vh + var(--bilder)*80vh);height:calc(100svh + var(--bilder)*80svh)}
+.szene .voll{inset:0 0 18%;--h:44%;--rauf:0px}
+.szene .voll img{object-position:50% 30%}
+/* der Wagen ist breit: sein Bild liegt quer und zeigt ihn ganz */
+.film .s-wagen .voll{--t:clamp(0px,(100vh - 39rem)*.5,7rem);--t:clamp(0px,(100svh - 39rem)*.5,7rem);--m:min(8px,var(--t));inset:var(--t) 0 auto;aspect-ratio:1.271;--h:25%}
+.film .s-wagen .voll img{inset:var(--m) 0 auto;height:calc(100% - 16px);transform-origin:50% 50%}
+.film .s-wagen .voll::before{inset:0;background:linear-gradient(var(--nacht) var(--m),rgb(var(--n)/.72) calc(var(--m) + var(--t)*.4),rgb(var(--n)/.3) calc(var(--m) + var(--t)),transparent calc(var(--m) + var(--t)*1.9))}
+.kino .film .s-wagen .voll img{transform:scale(1.02)}.kino .film .s-wagen.da .voll img{transform:none}
+.szene-text{grid-template-columns:minmax(0,1fr);bottom:calc(var(--leiste) + 1.3rem)}
+.szene-text>:not(.zeit){grid-column:1}
+.szene h2{font-size:clamp(1.85rem,7.8vw,3.2rem)}
+.szene p{font-size:clamp(1.05rem,4.7vw,1.5rem);line-height:1.5;margin-top:.45em}
+.zeit{font-size:clamp(1.3rem,5.4vw,2rem);margin-bottom:.18em}
+.bord .szene,.schluss{height:auto;min-height:0}
+.bord .szene .voll,.schluss .voll{position:relative;inset:auto;aspect-ratio:.84;--h:42%}
+.schluss .voll{aspect-ratio:1}
+.bord .szene .szene-text,.schluss .szene-text{position:relative;inset:auto;margin-top:-2.6rem;padding:0 var(--rand) 2.4rem}
+.schluss .teilen{width:100%;margin-top:1.3rem;padding:1.05em 1em}
+.auftakt h2,.bord .szene h2,.schluss .ende{font-size:clamp(2.5rem,10.6vw,4.6rem)}
+.leiste-name,.leiste-weg{display:none}
+.tageslauf{margin:0 calc(var(--rand) + 1.3rem);--linie:52%}
+.tageslauf a{padding:0 .3rem .7rem;min-width:2rem;font-size:.9rem}
+.tageslauf li:not(:first-child):not(:last-child) a{font-size:0}
+.tageslauf li::before{content:"";position:absolute;left:50%;top:var(--linie);width:1px;height:.4rem;background:rgb(248 242 231/.6)}
+.lauf-sonne svg{width:1.45rem;margin-left:-.725rem}
+.band{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--rand);padding:.6rem var(--rand) 1rem;scrollbar-color:rgb(248 242 231/.35) transparent}
+.band li{flex:none;width:84vw;scroll-snap-align:start}
+.band a,.band li:first-child a,.band li:nth-child(2n):last-child a{height:auto;aspect-ratio:4/3}
+.echt{padding-top:2.2rem}
+.flotte{background:linear-gradient(#0b1824 0rem,#0b1925 0.31rem,#0d1c29 0.61rem,#0f1f2e 0.92rem,#122434 1.23rem,#152939 1.53rem,#182e3f 1.84rem,#1d3446 2.15rem,#223a4e 2.45rem,#284257 2.76rem,#2f4a60 3.07rem,#375369 3.37rem,#415d73 3.68rem,#4c687d 3.99rem,#597388 4.29rem,#668092 4.60rem,#748c9c 4.91rem,#8298a5 5.21rem,#91a3ac 5.52rem,#a4adb0 5.83rem,#b7b7b2 6.13rem,#c8c0b5 6.44rem,#d4c9bb 6.75rem,#ded2c3 7.05rem,#e7dbca 7.36rem,#eee2d1 7.67rem,#f1e6d6 7.97rem,#f2eade 8.28rem,#f1eee8 8.59rem,#eff1f1 8.89rem,#eef2f4 9.20rem);padding-top:8.6rem}
+.kopf{display:block}
+.kopf h2,.los h2{font-size:clamp(2.2rem,9.4vw,4rem)}
+.kopf p{margin-top:.9rem;padding:0}
+.los{padding-top:3.4rem;padding-bottom:3rem;scroll-margin-top:-1rem}
+.schritte{grid-template-columns:minmax(0,1fr);row-gap:2.5rem;margin-top:1.5rem}
+.schritte li{display:block}
+.schritte h3{font-size:clamp(1.5rem,6.6vw,2.4rem);padding-bottom:.8em}
+.schritte h3::before{font-size:clamp(3.8rem,18vw,7rem)}
+.tun{padding-top:1.1rem}
+.windows{display:block;padding-top:3rem;padding-bottom:3rem}
+.vorsicht{margin-top:1.4rem;padding:1.05rem 1.2rem 1.15rem}
+.fall{display:block;margin-top:2.3rem}
+.skizze{margin-top:.8rem;margin-inline:calc(-1*var(--rand));border-radius:0;padding:1rem var(--rand)}
+.sk-feld{margin-top:.55rem}
+.sk-blau{grid-template-columns:minmax(0,1fr);gap:.6rem}
+.sk-blau>div{min-height:0;padding:1rem}
+.sk-gross{font-size:1.12rem;margin:0}
+.sk-link{margin-top:.15rem}
+.sk-knoepfe{margin-top:.6rem}.sk-knoepfe span{white-space:nowrap;padding:.4rem .5rem;font-size:.88rem}.sk-blau>div+div .sk-knoepfe{margin-top:.75rem}
+.anleitung,.hilfe{padding-top:3rem;padding-bottom:3rem;row-gap:1.6rem}
+.fragen details p{padding-right:0}
+.heft{grid-template-columns:min(9rem,38%) minmax(0,1fr);column-gap:1.3rem}
+.gross-zeile{flex-wrap:wrap}.gross-zeile p{flex-basis:100%}
+#gross-zu{flex:1}
+}
+/* kurzer Bildschirm, zum Beispiel wenn die Leisten des Browsers zu sehen sind */
+@media (max-aspect-ratio:5/6) and (max-height:46rem){
+.film .szene:not(.s-wagen) .voll{inset:0 0 25%;--h:62%}
+.film .auftakt .voll{inset:0 0 14%;--h:48%}
+}
+/* Tablet mit sichtbarer Browserleiste: etwas kürzer, der Schleier beginnt höher */
+@media (min-aspect-ratio:19/25) and (max-aspect-ratio:5/6) and (min-height:46.1rem) and (max-width:52rem){.film .szene:not(.s-wagen) .voll{--h:49%}}
+/* sehr schmale Handys: lange Schiffsnamen dürfen umbrechen */
+@media (max-width:21.2rem){.name{white-space:normal}}
+/* ältere Handys und Tablets (iOS 15) kennen cqw und subgrid nicht: dieselben Masse, aus der Fensterbreite gerechnet, und je Schiff eine eigene Wasserlinie */
+@supports not (width:1cqw){
+.reihen,.fenster{--ganz:calc(100vw - 2*var(--rand))}
+.reihe{--m:calc(var(--ganz)/331)}
+.reihe::before{content:none}
+.schiff{align-content:end}
+.schiff::before{border-top:1.5px solid var(--kupfer);min-height:calc(8*var(--m) + .45rem)}
+.r-titanic::before,.r-silvamar::before{min-height:calc(12*var(--m) + .45rem)}
+.balken{width:calc((100vw - 2*var(--rand))*50/331)}
+.fenster{--c:calc(var(--ganz)/330)}
+.fenster>div{width:calc(84*var(--c));border-radius:4px;box-shadow:0 .4rem 1.2rem rgb(0 0 0/.45)}
+.fenster>div::before{height:calc(5.4*var(--c));padding-left:calc(2.4*var(--c));font:400 calc(2.5*var(--c))/calc(5.4*var(--c)) "Segoe UI",sans-serif}
+.fenster>div::after{right:calc(2.4*var(--c));font:400 calc(2.5*var(--c))/calc(5.4*var(--c)) "Segoe UI Symbol","Segoe UI",sans-serif}
+.schritt-3>div{width:calc(68*var(--c))}
+.fenster i img{width:calc(14*var(--c));margin:0 auto calc(1.4*var(--c))}
+.fenster i::after{font:400 calc(2.7*var(--c))/1.2 "Segoe UI",sans-serif}
+@media (max-width:62rem){.fenster{--c:calc(var(--ganz)/210)}}
+@media (max-aspect-ratio:5/6),(max-width:56rem){.reihe{--m:calc(var(--ganz)/277)}.r-silvamar::before{min-height:calc(8*var(--m) + .45rem)}.balken{width:calc((100vw - 2*var(--rand))*50/277)}}
+@media (max-aspect-ratio:5/6){.fenster{--c:calc(var(--ganz)/100)}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.leiste,.band,.voll,.danach{display:none}.szene,.held{height:auto;min-height:0;color:#000;background:none}.szene-text,.held-text{position:static}.flotte,.los{padding-top:2rem;background:none}}

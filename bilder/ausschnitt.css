@@ -1,0 +1,10 @@
+.r-titanic{--l:277.26;--h:73.70;--o:61.82;--u:11.88;--a:6.97;--rang:0}
+.r-silvamar{--l:41.40;--h:17.59;--o:15.32;--u:2.27;--a:0.32;--rang:7}
+.r-octopus{--l:129.19;--h:46.22;--o:39.91;--u:6.31;--a:2.43;--rang:1}
+.r-black_pearl{--l:108.83;--h:78.06;--o:70.43;--u:7.63;--a:1.58;--rang:2}
+.r-stadt_zuerich{--l:62.18;--h:17.60;--o:15.79;--u:1.81;--a:2.76;--rang:6}
+.r-vespucci{--l:104.54;--h:62.40;--o:54.53;--u:7.87;--a:2.98;--rang:3}
+.r-cutty_sark{--l:86.68;--h:53.06;--o:47.22;--u:5.84;--a:0.97;--rang:4}
+.r-savannah{--l:84.19;--h:27.04;--o:22.73;--u:4.30;--a:0.36;--rang:5}
+.r-runabout{--l:9.10;--h:2.18;--o:1.58;--u:0.60;--a:0.56;--rang:8}
+@media (min-aspect-ratio:5/6){.b-yacht{object-position:49% 50%}.b-luft{object-position:62% 50%}.b-morgen{object-position:32% 60%}.b-wagen{object-position:60% 60%}.b-cafe{object-position:20% 50%}.b-hafen{object-position:55% 50%}.b-abend{object-position:58% 50%}.b-nacht{object-position:72% 45%}.b-titanic{object-position:60% 50%}.b-fahrt{object-position:60% 50%}}
