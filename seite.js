@@ -75,6 +75,19 @@
   zeiten.forEach((a, k) => a.addEventListener("click", (e) => { if (!kino()) return; e.preventDefault(); scrollTo({ top: stelle(k + 1), behavior: "smooth" }); }));
 
   // Die Leiste kommt, sobald der grosse Knopf aus dem Bild ist: Es ist immer genau ein Knopf zu sehen
+  const desktopLogo = $(".schritt-3 i img"), wortmarke = $(".leiste-name");
+  if (desktopLogo && wortmarke) {
+    let sicht;
+    function beobachteLogo() {
+      sicht?.disconnect();
+      sicht = new IntersectionObserver(([e]) => {
+        wortmarke.classList.toggle("mit-symbol", e.isIntersecting && e.intersectionRatio >= .5);
+      }, {rootMargin: `0px 0px -${leiste.offsetHeight}px 0px`, threshold: .5});
+      sicht.observe(desktopLogo);
+    }
+    beobachteLogo();
+    if ("ResizeObserver" in window) new ResizeObserver(beobachteLogo).observe(leiste);
+  }
   const ziel = $("#laden");
   if (ziel) new IntersectionObserver(([e]) => { heldWeg = !e.isIntersecting && e.boundingClientRect.top < innerHeight / 2; leistenStand(); }).observe(ziel);
   art();
