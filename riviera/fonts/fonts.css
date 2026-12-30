@@ -1,0 +1,49 @@
+/* GP Display and GP Zeile already include uppercase glyphs and tracking. */
+
+@font-face {
+  font-family: "GP Text";
+  src: url("GrandParasolText-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GP Text";
+  src: url("GrandParasolText-Bold.woff2") format("woff2");
+  font-weight: 540;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GP Titel";
+  src: url("GrandParasolTitel-Regular.woff2") format("woff2");
+  font-weight: 310;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GP Display";
+  src: url("GrandParasolDisplay-Regular.woff2") format("woff2");
+  font-weight: 250;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GP Zeile";
+  src: url("GrandParasolZeile-Regular.woff2") format("woff2");
+  font-weight: 380;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GP Zeile";
+  src: url("GrandParasolZeile-Bold.woff2") format("woff2");
+  font-weight: 560;
+  font-style: normal;
+  font-display: swap;
+}
