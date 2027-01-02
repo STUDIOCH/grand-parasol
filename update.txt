@@ -1,11 +1,11 @@
 GPUPDATE1
-0.7.8.5
+0.7.9.0
 https://github.com/STUDIOCH/grand-parasol/releases/download/v0.7.3/Grand-Parasol-Setup-2.0.exe
 3853257
 f42cf37ef773fe0778a669827a82d2d99543c6b0bb24add2473290dd962b178a
-a926a336ba1c47bedd22a2e724cc2524910feb29ccd3519cfd3049bf960091a3
+2a20f61c1d29cb3872b13b1ab4428cba1164e257ca26e88b7cdb0e31588f2bd5
 GPUPDATE2
-liste Grand-Parasol-0.7.8.5.liste 293999 7ff0ea57a0fbe304cf44a7aef0e75a702603312d77e47bbe7bae1df14b83f822
-platz 13800309760
+liste Grand-Parasol-0.7.9.0.liste 426435 2367ee3fab745056cebb90ff511f607de25eb97630ddb23a25fbf247ba851dc3
+platz 20056652800
 einrichten 1
-3ec00836b6afacedcc0f4379bcf008bca72a80786f0cfeef6c7443a5ccd06460
+11d37f763418d01a52a6804054bc1c8621e9a01935943e7e58fff8c73f8aae82
